@@ -1,9 +1,16 @@
-## Hi there 👋
+## Picado-Systems
 
-![picado_systems_icon](https://github.com/Picado-Systems/.github/assets/10245107/96f2f1f1-6fd8-47dd-a9ff-5f61a659752a)
+Construímos e operamos soluções de software fiáveis, escaláveis e sustentáveis.
 
-🙋‍♀️ A short introduction 
+---
 
-🌈 Contribution guidelines 
+### 🚀 Produtos & Ecossistema
+- **Padelsync:** Plataforma moderna de gestão, reservas e ecossistema de padel.
+- **Portfolio & Dashboard:** Landing page de engenharia e centro de operações privado.
+- **Athos Core:** Motor de automação e orquestração de sistemas inteligentes.
 
-👩‍💻 Useful resources 
+---
+
+### 🏛️ Governação & Engenharia
+- **Liderança:** Ricardo Varzim (*Solo Founder & Principal*)
+- **Manual de Operações:** Toda a arquitetura de sistemas, operações de agentes e documentação transversal está documentada em [`/docs`](../docs).
