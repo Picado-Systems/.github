@@ -1,41 +1,40 @@
 # Contexto de Transição / Handover para Novas Sessões
 
-> **Uso:** Copiar e colar o conteúdo deste documento no arranque de qualquer nova conversa de IA (Antigravity, Hermes ou assistentes externos) para carregar o modelo mental da empresa em 10 segundos.
+> **Última atualização:** 25 de dezembro de 2026  
+> **Uso:** Copiar e colar o conteúdo deste documento no arranque de qualquer nova conversa de IA (Antigravity, Hermes/Athos ou assistentes externos) para carregar o modelo mental atualizado da empresa em 10 segundos.
 
 ```markdown
 # Contexto da Empresa & Sistema Multi-Agente (Picado-Systems)
 
 ## 1. Identidade & Governação
-- **Fundador:** Ricardo Varzim — papel: **Solo Founder & Principal** (visão, risco de negócio e veto final).
-- **Missão:** Construir uma empresa de tecnologia sustentável e rentável com produtos de confiança (Padelsync, Portfolio comercial/backoffice).
-- **Organização GitHub:** `Picado-Systems` (governação, repositórios e produtos) e conta pessoal `RicardoVarzim`.
+- **Fundador:** Ricardo Varzim — papel: **Solo Founder & Principal** (visão, risco de negócio, aprovações de custos/deploys e veto final).
+- **Missão:** Construir uma empresa de tecnologia sustentável e rentável assente no núcleo fiscal português certificado (**Folio**) e em aplicações verticais de alto valor (Desporto, Comércio/Retalho, Saúde).
+- **Organização GitHub:** `Picado-Systems` (governação, `folio`, `folio-docs`, `playbooks`) e conta pessoal `RicardoVarzim` (verticais e portfólio).
 
-## 2. Arquitetura de Agentes (Hermes na VPS Debian)
-- **Maestro / Orquestrador:** `Athos` (profile default, Grok-4.6). Gere Kanban, valida entregas de especialistas, reporta ao Fundador.
-- **Especialistas (Workers isolados — sem Telegram gateway, correm com modelo gratuito solar-pro4:free):**
-  - `business`: Business Strategist (Lean Canvas, viabilidade, monetização).
-  - `pm`: Product Manager (gestão de ROADMAP.md nos repos e GitHub Projects).
-  - `dev`: Software Engineer (implementação em branches dedicadas).
-  - `reviewer`: QA & Arquiteto (revisão de PRs, gatekeeper).
-  - `auditor`: Auditoria de código, segurança e inventário.
-  - `researcher`: Pesquisa de APIs, concorrência e documentação.
+## 2. Arquitetura de Agentes (Hermes na VPS Debian + Co-piloto Local)
+- **Maestro / Orquestrador (VPS):** `Athos` (Hermes Agent). Gere Kanban (`~/.hermes/kanban.db`), coordena especialistas (`business`, `pm`, `dev`, `reviewer`, `auditor`, `researcher`), reporta ao Fundador via Telegram e Dashboard (`https://athos.ricardovarzim.pt`).
+- **Co-piloto Local (Antigravity):** Atua diretamente em `/home/ricardo-varzim/dev` em sintonia com o Fundador e com os planos do Athos.
 
-## 3. Política de Dupla Identidade GitHub
-- **Leitura / Discovery:** Autenticação padrão do `RicardoVarzim` (visão completa sobre repos pessoais e Picado-Systems).
-- **Escrita / Contribuição:** Commits, branches, issues e PRs usam obrigatoriamente a variável `AGENT_GH_TOKEN` e identidade `athoagent-oss`.
+## 3. Política de Identidade GitHub & Segurança
+- **Athos / Hermes (VPS — automatizado):** Escreve estritamente como `athoagent-oss` (`AGENT_GH_TOKEN`).
+- **Co-piloto Local:** Pode usar sessão local de `RicardoVarzim`, mas **exige confirmação explícita** do Ricardo antes de qualquer ação pública no GitHub (`git push`, PRs, issues, comentários).
+- **Regra do Fundador:** **NUNCA** fazer merge em `main` nem executar deploys/releases em produção sem ordem explícita do Ricardo. Zero custos fixos não autorizados (bootstrapping estrito).
 
-## 4. Infraestrutura & Operações
-- **Web Dashboard:** `https://athos.ricardovarzim.pt` (Nginx + SSL + Basic Auth + WebSockets). Gerido por `systemd` (`hermes-dashboard.service`).
-- **Morning Briefing:** Script determinístico Python (`morning-briefing.py`) a correr às 07:00 UTC via cron Hermes (`--no-agent`, 0 tokens) entregando no Telegram.
+## 4. Matriz de Prioridades (Q1 2027)
+- **P0 (Núcleo & Receita Imediata):**
+  - **Folio** (`Picado-Systems/folio`, privado na Landing Page até certificação AT) + **Folio Docs**: Fases 1–6 concluídas; foco em **Marco A** (sociedade + certificação AT `n.º X/AT`) e **Sprints Técnicos T1–T4** (RLS+WDT, Catálogo, Arquivo S3+Email, Observabilidade+RateLimit+DLQ Replay).
+  - **PadelSync** (`live.wildpadel.pt`): Fechar Fase 5 (*Club OS*) e preparar ligação fiscal futura ao Folio (Fase 7).
+  - **Laracha Store** (`laracha.store`, pasta `/dev/Laracha-store`): Operação comercial de drops, Leads CRM e Stripe.
+- **P1 (Verticais Ativos & Retorno Próximo):**
+  - **RetailIntel**: `v1.2-live` no piloto Mercado do Paço (POS XD Cloud); sprint `v1.3` (Simulador de Promoções, Break-Even e Combos).
+  - **SquadLab** (`squadlab.ricardovarzim.pt`): Fechar branch `base.5` analytics/scouting e evoluir Hub de Vídeo.
+  - **Portfolio** (`ricardovarzim.pt`): Vitrine pública + Cockpit privado SSG (`/dashboard`) com 12 projetos rastreados.
+- **P2 (Evolução Controlada / Validação):**
+  - **Aura Trader** (`cripto-bot-2`): `.NET 9 + Angular 19`; validar dry-run concorrente e pipeline CD antes de investir em infra cloud.
+  - **Raiz** (`raiz.ricardovarzim.pt`) e **Athlon Core** (`athlon-core`, ex-`athos-core`): Alinhar com o ecossistema Folio.
+- **P3 (Manutenção / Hobby):** `jpa` (AguçaAqui), `days-alive`, `open-metropolis`, `stoneage`.
 
 ## 5. Gestão de Fluxo (Kanban)
-- **Cadência de Proatividade:** 2 ciclos diários (06:00 UTC e 13:30 UTC) para propostas em `Triage`.
-- **Buffer de Triage:** Mínimo de 5 e máximo de 10 cartões.
-- **Classificação Obrigatória:** [Prioridade] (P0 a P3), [Valor] (Alto/Médio/Baixo) e [Risco] (Baixo/Médio/Alto).
-- **Regra de Autonomia:** Apenas o Solo Founder promove cartões de Triage para Todo/Ready.
-
-## 6. Estado Atual dos Projetos
-- **Padelsync:** Lean Canvas v1 entregue; tarefa P0 em curso no `dev` para substituir `--accept-data-loss` por `prisma migrate deploy`.
-- **Portfolio:** Tarefa P0 em curso no `dev` para remoção e rotação de `VITE_BACKOFFICE_PASSWORD`; Fase 5 do roadmap reformulada para cron local Hermes.
-- **athos-core & Picado-Systems:** Cartões em Triage prontos para estruturação de CI base e migração de governança.
+- Buffer de Triage: 5–10 cartões, classificados por Prioridade (P0–P3), Valor e Risco.
+- Apenas o Solo Founder promove cartões de Triage para Todo/Ready e arquiva cartões concluídos (*Done fica Done*).
 ```
